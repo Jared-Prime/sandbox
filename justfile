@@ -1,5 +1,5 @@
 [default]
-    opencode sandbox="opencode":
+opencode sandbox="opencode":
     @bento policy allow network --sandbox {{sandbox}} localhost:1234
     @bento run --rm --name {{sandbox}} ./opencode
 
