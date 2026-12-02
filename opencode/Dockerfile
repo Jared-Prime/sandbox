@@ -32,7 +32,6 @@ COPY --from=node /usr/lib/libstdc++.so* /usr/lib/libgcc_s.so* /usr/lib/
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node --chown=1000:1000 /opt/pnpm /opt/pnpm
 
-COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY anomaly.jsonc /etc/opencode/opencode.jsonc
 
 USER 1000:1000
