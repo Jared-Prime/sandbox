@@ -32,6 +32,8 @@ RUN apk add --no-cache bash ripgrep git jq curl
 
 COPY --from=node /usr/lib/libstdc++.so* /usr/lib/libgcc_s.so* /usr/lib/
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/bin/pnpm /usr/local/bin/pnpm
+COPY --from=node /usr/local/lib/node_modules/pnpm  /usr/local/lib/node_modules/pnpm
 COPY --from=node --chown=1000:1000 /opt/pnpm /opt/pnpm
 
 COPY anomaly.jsonc /etc/opencode/opencode.jsonc

@@ -24,7 +24,7 @@ The agent MUST verify the sandbox workload provided binaries:
 | `jq --version`        | 1             |
 | `node --version`      | 26.13         |
 | `pnpm --version`      | 12.21.0       |
-| `rp --version`        | 15            |
+| `rg --version`        | 15            |
 | `tsc --version`       | 7.0.2         |
 
 The agent SHOULD give a concise report on its findings then STOP.
