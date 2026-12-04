@@ -9,7 +9,10 @@
     "buffer": "20%",
     "background": true
   },
+  // allow opencode to format files after its write, edit, or patch tools change them (docs: https://opencode.ai/docs/formatters/)
+  "formatter": true,
   "mcp": {
+    // configure default mcp servers (docs: https://opencode.ai/docs/mcp-servers/)
     "servers": {
     }
   },
