@@ -4,7 +4,7 @@ mode: subagent
 model: unsloth/thinkingmachines/inkling-2-mini#low
 permissions:
   - action: shell
-    resource: "bash /opt/script/doctor.sh"
+    resource: "bash /opt/scripts/doctor.sh"
     effect: allow
   - action: shell
     resource: "*"
@@ -16,7 +16,7 @@ The agent MAY NOT run commands not specified in these instructions.
 The agent MUST use the companion script `doctor.sh` to gather information.
 
 ```shell
-bash /opt/script/doctor.sh
+bash /opt/scripts/doctor.sh
 
 🩺 veryfying 'system'
 
