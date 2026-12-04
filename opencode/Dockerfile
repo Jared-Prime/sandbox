@@ -1,11 +1,10 @@
 # syntax=docker/dockerfile:1
 
-FROM node:26-alpine AS node
+FROM node:26.13-alpine3.24 AS node
 # @TODO: smolvm gets a 500 error from dhi.io
 # FROM dhi.io/node:26-alpine-dev
 
-ARG NODE_VERSION=26.13
-ARG OPENCODE_VERSION=2.3.2
+ARG OPENCODE_VERSION=2.4.3
 ARG PNPM_VERSION=12.21.0
 ARG TYPESCRIPT_VERSION=7.0.2
 
@@ -13,7 +12,7 @@ ENV SHELL=/usr/bin/bash
 ENV PNPM_HOME=/opt/pnpm
 ENV PATH="${PNPM_HOME}/bin:${PATH}"
 
-RUN npx --yes "get-pnpm@latest" "${PNPM_VERSION}"
+RUN npm install -g "pnpm@${PNPM_VERSION}"
 
 RUN pnpm add -g "typescript@${TYPESCRIPT_VERSION}"
 
@@ -25,6 +24,9 @@ FROM alpine:3.24
 
 RUN addgroup -g 1000 sandbox  && \
     adduser -D -u 1000 -G sandbox -h /home/agent -s /usr/bin/bash agent
+
+RUN mkdir -p /home/agent/.config/opencode && \
+    chown -R 1000:1000 /home/agent/
 
 RUN apk add --no-cache bash ripgrep git jq curl
 
@@ -39,5 +41,7 @@ USER 1000:1000
 ENV SHELL=/usr/bin/bash
 ENV PNPM_HOME=/opt/pnpm
 ENV PATH="${PNPM_HOME}/bin:${PATH}"
+
+COPY skills /home/agent/.config/opencode/skills
 
 CMD [ "opencode" ]
