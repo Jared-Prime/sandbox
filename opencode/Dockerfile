@@ -36,6 +36,9 @@ COPY --from=node /usr/local/bin/pnpm /usr/local/bin/pnpm
 COPY --from=node /usr/local/lib/node_modules/pnpm  /usr/local/lib/node_modules/pnpm
 COPY --from=node --chown=1000:1000 /opt/pnpm /opt/pnpm
 
+COPY agents/doctor.sh /opt/scripts/doctor.sh
+COPY agents/doctor/*.sh /opt/scripts/doctor/
+COPY agents/*.md /etc/opencode/agents/
 COPY anomaly.jsonc /etc/opencode/opencode.jsonc
 
 USER 1000:1000

@@ -10,7 +10,7 @@ kind: workload
 provides:
   - opencode@2.4.3
   - bash@5
-  - jq@1
+  - jq@1.8.2
   - node@26.13
   - pnpm@12.21.0
   - ripgrep@15
