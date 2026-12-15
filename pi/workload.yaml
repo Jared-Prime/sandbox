@@ -1,0 +1,31 @@
+# syntax=docker/sandbox-kit:3
+
+schemaVersion: "3"
+displayName: Pi
+description: Pi agentic harness
+author: Jared Davis
+version: 0.1.0
+
+kind: workload
+provides:
+  - bash@5
+  - fd@10.2
+  - node@26.13
+  - pi@1.10
+  - pnpm@12.29.0
+  - ripgrep@15
+
+dockerfile: Dockerfile
+
+capabilities:
+  - type: com.docker.sandbox/sbx@1
+
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      runtime:
+        allow:
+          - hosts:
+              - account.kagi.com
+              - mcp.kagi.com
+              - pi.dev
+              - api.githubcopilot.com

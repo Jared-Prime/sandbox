@@ -1,0 +1,11 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "unsloth",
+  "defaultModel": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+  "defaultThinkingLevel": "low",
+  "modelThinkingLevels": {
+    "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL": "low",
+    "unsloth/flint-v1.1-GGUF:UD-Q4_K_XL": "medium",
+    "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS": "low"
+  }
+}
