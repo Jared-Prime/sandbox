@@ -1,0 +1,10 @@
+- smol-machines. "smol-machines/smolvm: An embeddable, portable, branchable virtual machine to safely run Agents locally." Accessed December 15, 2026. https://github.com/smol-machines/smolvm#smolvm
+- pelotech, smolbento. "pelotech/smolbento: sbx inspired implementation based on rust and smolvm." Accessed December 15, 2026. https://github.com/pelotech/smolbento#smolbento
+- OpenCode. "Intro: OpenCode is an open source coding agent. It's available as a terminal-based interface, desktop app, or web app.". https://opencode.ai/docs/
+- "Pi Documentation.". https://docs.pi.dev/latest
+- Docker, Documentation. "Kits." Accessed December 15, 2026. https://docs.docker.com/ai/sandboxes/customize
+- docker, sandbox-kit-spec. "sandbox-kit-spec/docs/spec/SPEC-v3.md." Accessed December 15, 2026. https://github.com/docker/sandbox-kit-spec/blob/main/docs/spec/SPEC-v3.md
+- Unsloth Documentation. "How to use Unsloth as an API endpoint." (2026). https://unsloth.ai/docs/basics/api
+- Unsloth Documentation. "Inkling 2 Mini - Run Locally Guide." (2025). https://unsloth.ai/docs/models/inkling-2-mini
+- "How to Run Local AI Models with OpenCode: Guide to connect open LLMs with OpenCode on your local device." (2026). https://unsloth.ai/docs/integrations/opencode
+- Unsloth Documentation, Unsloth. "Sandboxing in Unsloth." *Unsloth Documentation* (2026). https://unsloth.ai/docs/new/studio/sandboxing-in-unsloth#software-sandboxing-approach
