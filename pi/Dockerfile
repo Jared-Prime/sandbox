@@ -19,7 +19,7 @@ RUN addgroup -g 1000 sandbox  && \
 
 COPY --from=ghcr.io/astral-sh/uv:alpine3.23 /usr/local/bin/uv /usr/local/bin/uvx /usr/local/bin/
 
-RUN apk add --no-cache bash fd ripgrep curl nodejs npm ca-certificates && \
+RUN apk add --no-cache bash fd ripgrep curl nodejs npm ca-certificates git && \
     uv python install 3.15 && \
     ln -sf /opt/uv/python/*/bin/python3.15 /usr/local/bin/python && \
     ln -sf /opt/uv/python/*/bin/python3.15 /usr/local/bin/python3

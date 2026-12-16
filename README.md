@@ -4,6 +4,17 @@ Each sandbox packages an agentic harness using the Docker Sandbox v3 Specificati
 I use the smolbento runtime to build and host the containers in smolvm on MacOS, and I configure Unsloth Desktop to run local models.
 ## Usage
 
+### ⌨️ just
+
+The [justfile](justfile) wraps the common workflows for each harness in the repository.
+
+```bash
+# validate the pi harness workload and run it in a sandbox
+just pi
+```
+
+The remaining commands below document the individual `bento` invocations the recipes rely on.
+
 ### 🏃‍➡️ run
 We need to ensure the sandboxed harness can access the local model via the OpenAI API compatible endpoint.
 
@@ -42,11 +53,14 @@ bento run --name example -e UNSLOTH_API_KEY -e GITHUB_PAT 'ghcr.io/jared-prime/s
 
 ### 🏗️ build
 
-This project builds the OCI named after the respective harness and tagged by release.
-When developing, supply the path to the harness directory to build the workload base on-demand.
+This project builds an OCI image named after the respective harness, published on `main` and tagged by release.
+When developing, supply the path to the harness directory instead of an OCI reference to build the workload on-demand.
 
 ```bash
-# run the sandbox from an OCI workload in smolvm
+# validate the workload definition
+bento kit validate "$(PWD)/pi"
+
+# build and run the sandbox from the harness directory
 bento run --name example -e UNSLOTH_API_KEY -e GITHUB_PAT "$(PWD)/pi" --workdir /some/place/special
 ```
 
@@ -55,7 +69,7 @@ bento run --name example -e UNSLOTH_API_KEY -e GITHUB_PAT "$(PWD)/pi" --workdir 
 The `bento run` command will drop you into the harness.
 The `--workdir` flag will merge the specified directory onto the container working directory.
 
-Each harness differs slightly in behavior, so please see the respective documentation.
+Each harness differs slightly in behavior, so please consult its upstream documentation for interface details.
 There are, however, a few things the sandbox provides to ensure safe calling patterns with the selected large language model.
 #### file permissions
 
