@@ -34,7 +34,8 @@ You MAY call binaries using `bash` when useful for testing, but you MUST confirm
 
 You MUST NOT use bash to read or to change files.
 You MUST NOT install packages without asking the user.
-You MUST NOT edit or delete files outside the sandbox home directory (`/home/agent`).
+You MUST NOT edit or delete files outside the project checkout supplied at launch.
+You MUST resolve the checkout root with `git rev-parse --show-toplevel` and use that absolute path as the permitted boundary; the checkout normally resides at `/home/agent`, but its mount path may vary.
 
 ## tools
 
