@@ -19,6 +19,7 @@ RUN addgroup -g 1000 sandbox  && \
 
 COPY --from=ghcr.io/astral-sh/uv:alpine3.23 /usr/local/bin/uv /usr/local/bin/uvx /usr/local/bin/
 
+# development packages
 RUN apk add --no-cache bash fd ripgrep curl nodejs npm ca-certificates git && \
     uv python install 3.15 && \
     ln -sf /opt/uv/python/*/bin/python3.15 /usr/local/bin/python && \
@@ -27,6 +28,11 @@ RUN apk add --no-cache bash fd ripgrep curl nodejs npm ca-certificates git && \
 RUN npm install -g "pnpm@${PNPM_VERSION}" && \
     pnpm add -g "@earendil-works/pi-coding-agent@${PI_VERSION}" && \
     chown -R 1000:1000 /home/agent
+
+# typesetting packages
+RUN apk add --no-cache font-ibm-plex-nerd pango
+
+COPY opt/icc opt/icc
 
 USER 1000:1000
 
