@@ -25,7 +25,7 @@
             "maxTokens": 4096,
             "reasoning": true,
             "thinkingLevelMap": {
-              "off": "off",
+              "off": "none",
               "minimal": null,
               "low": "low",
               "medium": null,
