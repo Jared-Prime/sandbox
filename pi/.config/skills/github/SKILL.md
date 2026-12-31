@@ -11,7 +11,7 @@ When checking pending pull requests, you MUST follow [pending instructions](refe
 When checking failing pull requests, you MUST follow [failing instructions](references/failing.pull-request.md).
 When unspecified, you SHOULD default to ready pull requests.
 
-If an GitHub MCP call fails, or if another call is necessary, you MUST check the [tools](references/tools.md) for a quick lookup of options.
+If a GitHub MCP call fails, or if another call is necessary, you MUST check the [tools](references/tools.md) for a quick lookup of options.
 
 You MUST present results in the summary format:
 

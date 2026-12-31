@@ -1,6 +1,6 @@
 The GitHub MCP exposes a number of tools; this skill advises the following per scope.
 
-You MAY use any of hte tools listed below.
+You MAY use any of the tools listed below.
 You MUST NOT use any tool not listed.
 
 ## User and Repository Information

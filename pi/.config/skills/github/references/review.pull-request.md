@@ -17,16 +17,16 @@ Report the diff statistics in a list following this example:
 If the diff statistics contain more than 500 additions or deletions, stop.
 
 Otherwise, call `pull_request_read` a second time with:
-- method: `"get diff"`
+- method: `"get_diff"`
 - owner: `{{ owner }}`
 - repo: `{{ repo }}`
 - pullNumber: `{{ number }}`
 
-Write the returned payload to a temporary file, then analyze the provided diff for:
+Analyze the provided diff for:
 
 - syntax errors and typos
 - logical errors and semantic ambiguity
-- saftety or security concerns
+- safety or security concerns
 
 If the diff is low risk and mergeable, say "ship it" and stop.
 
