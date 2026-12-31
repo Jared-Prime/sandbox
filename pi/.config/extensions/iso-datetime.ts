@@ -22,9 +22,9 @@ export default function (pi: ExtensionAPI) {
     async execute(toolCallId: unknown, params: Params, signal: unknown, onUpdate: unknown, ctx: unknown) {
       const now = new Date();
 
-      if (params.months) now.setMonth(now.getMonth() + params.months);
-      if (params.days) now.setDate(now.getDate() + params.days)
-      if (params.hours) now.setHours(now.getHours() + params.hours)
+      if (params.months != null) now.setUTCMonth(now.getUTCMonth() + params.months);
+      if (params.days != null) now.setUTCDate(now.getUTCDate() + params.days)
+      if (params.hours != null) now.setUTCHours(now.getUTCHours() + params.hours)
 
       return {
         content: [{ type: "text", text: now.toISOString() }],
