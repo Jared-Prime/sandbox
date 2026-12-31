@@ -13,9 +13,9 @@ Call `search_pull_requests` with:
 
 Then present the results in a table following this example:
 
-| PR # | title | url |
-| --- | --- | --- |
-| 1 | chore: provide an example | https://github.com/example/repo/pull/1 |
+| title | url |
+| ----- | --- |
+| chore: provide an example | https://github.com/example/repo/pull/1 |
 
 If the query returns `total_count: 0`, say so explicitly rather than rendering an empty table.
 
