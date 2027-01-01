@@ -3,7 +3,7 @@
   "mcpServers": {
     "kagi": {
       "url": "https://mcp.kagi.com/mcp",
-      "oauth": { "clientId": "393794653092071821" },
+      "headers": { "Authorization": "Bearer ${KAGI_API_KEY}" },
       "toolExposure": { "kagi_search_fetch": "direct", "kagi_extract": "direct" },
       "description": "Web Search and Web Extract via the remote Kagi MCP server"
     },
@@ -11,6 +11,11 @@
       "url": "https://api.githubcopilot.com/mcp/",
       "headers": { "Authorization": "Bearer ${GITHUB_PAT}" },
       "description": "GitHub repositories, issues, pull requests, and actions via the remote GitHub MCP server"
+    },
+    "radius": {
+      "url": "https://radius.pi.dev/mcp",
+      "auth": { "provider": "radius" },
+      "description": "Manage Radius: organization settings, members, budgets, models, analytics, artifacts and web search"
     }
   }
 }

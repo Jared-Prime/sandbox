@@ -28,4 +28,5 @@ capabilities:
               - account.kagi.com
               - mcp.kagi.com
               - pi.dev
+              - radius.pi.dev
               - api.githubcopilot.com
